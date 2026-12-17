@@ -33,7 +33,10 @@ test("real starter dataset and overlap", () =>
     done: 9,
   }));
 test("groups partition data without duplicating jobs", () => {
-  const buckets = Object.groupBy(items, (j) => groupOf(j, today));
+  const buckets = items.reduce((acc, job) => {
+    (acc[groupOf(job, today)] ||= []).push(job);
+    return acc;
+  }, {});
   assert.equal(buckets.attention.length, 13);
   assert.equal(Object.values(buckets).flat().length, 50);
   assert.equal(buckets.done.length, 9);

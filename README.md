@@ -1,58 +1,65 @@
-# Frontend assignment: "What do I do first?"
+# All work — Studio Workspace
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+A priority-first redesign of the original production studio work tracker. Built with React, Vite, Lucide icons and CSS, using the two unchanged source JSON files.
 
-![The starting screen](docs/starting-screen.png)
+## Design note — What do I do first?
 
-All names, clients and brands in this repo are made up.
+| 10 AM question | Answer in the interface |
+| --- | --- |
+| **What needs my immediate attention?** | The overdue and blocked cards show distinct signals; the first work group combines these into one deduplicated queue. |
+| **What must be finished today?** | The due-today card shows all unfinished jobs due on the snapshot date, including blocked jobs. Clicking it isolates those jobs. |
+| **Which clients are at risk?** | The client overview ranks clients by the number of distinct overdue or blocked jobs, shows their share of each client's workload, and filters the queue when clicked. On phones, a compact summary surfaces the most affected client near the top. |
 
-## Your task
+### What changed and why
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+- **Removed:** Repetitive column headers, disconnected placeholder navigation and nonessential metadata from the scan view. The details drawer retains ID, work type, brand, owner names/roles, status, priority and exact deadline. No source fields were discarded.
+- **Grouped:** Work into attention, today, upcoming and completed. An item belongs to just one group, with completed work collapsed by default. Within each group, blocked jobs come first, then earliest deadlines, then priority. This prevents late and blocked jobs getting lost in a 50-row list.
+- **Moved:** Counts and urgency signals to the top; risky clients beside the queue on laptops and into a visible summary on phones. Filters are near the work list, with progressive disclosure (show more) to keep large datasets manageable.
+- **Visual hierarchy:** Text labels, colored edges, icons and deadline age identify urgency without relying on color alone. The summary is global; the queue count reflects the currently combined filters. Metric cards reset other filters to isolate that answer. Client selection combines with the current filters.
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+The target is understanding these answers in five seconds, not a measured claim; no timed user research was conducted.
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+### Data decisions
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+The supplied `today` value (2026-11-20) is the sole clock. Completed jobs never count as late or due today. Overdue means unfinished and due before that date. Blocked means the explicit source status. At risk = overdue **or** blocked. In normal mode there are 50 jobs, 10 overdue, 4 blocked, 5 due today, 13 distinct at-risk jobs and 9 completed. Categories overlap, so don't add their counts. The empty mode contains zero jobs; overloaded mode creates five copies of each source job, with unique derived IDs, unchanged business fields and dates. No blocked reasons are invented.
 
-**Time:** about 5 hours in total. Take up to 5 days.
+### AI usage
 
-**AI tools are allowed.** Add a short note on how you used them.
+ChatGPT inspected the starter repository, proposed the three questions and hierarchy, implemented the React/CSS redesign, wrote the data logic and tests, and assisted with debugging and documentation. The implementation and Git commits were generated with AI assistance. The original sample data was retained. A human reviewer should review the design and code before submission.
 
-## Run it
+## Run locally
 
-No install needed. From this folder:
+Requires Node.js 20+ (22 recommended) and npm.
 
 ```bash
-python3 -m http.server 8000
-# or: npx serve .
+npm ci
+npm run dev
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+Open the address shown in your terminal (usually http://localhost:5173).
 
-## The data
+```bash
+npm test           # unit tests against actual JSON data
+npm run build      # production assets in dist/
+npm run preview    # preview the production build
+```
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
+The original static-server flow is replaced by Vite because the project now uses React JSX. The source data and original screenshot remain under `data/` and `docs/`.
 
-You may add fields if your design needs them; say which and why.
+## Test the interface
 
-## How to submit
+- Use the dataset selector at the bottom of the sidebar (open the menu on phones) to switch between 50, 0 and 250 jobs.
+- Click the overdue, blocked and due-today cards. Select a client, status, priority or owner; combine with search; clear filters.
+- Open a job using its title or arrow and close via the close button or Escape.
+- Expand/collapse groups (including completed) and use Show more for long lists.
+- Switch light/dark theme; the choice is remembered on refresh.
+- Try a search with no matches; clear it to recover.
+- Resize to a phone-sized viewport and verify the navigation drawer and the client-risk shortcut.
 
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
+## Deployment — Vercel
 
-## What we look at
+Use your own GitHub repository (not the original template). Import it into Vercel. Vite is configured via `vercel.json`: install `npm ci`, build `npm run build`, output `dist`. No environment variables, backend, API keys or database are required.
 
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+Alternative: Netlify with build command `npm run build` and publish directory `dist`.
+
+Submit your own GitHub repository URL and public deployment URL after deployment.

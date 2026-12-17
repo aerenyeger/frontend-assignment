@@ -1410,3 +1410,6 @@ footer span {
     color: var(--muted);
   }
 }
+@media (max-width: 720px) {
+  .sidebar:not(.nav-open) { visibility: hidden; }
+}
