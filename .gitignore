@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 .vercel/
 dist/
+
+node_modules/
+dist/
+.vercel/
