@@ -389,7 +389,7 @@ function App() {
         <button
           className="mobile-scrim"
           onClick={() => setMobileNav(false)}
-          aria-label="Close navigation"
+          aria-label="Dismiss navigation overlay"
         />
       )}
       <aside className={"sidebar " + (mobileNav ? "nav-open" : "")}>
@@ -401,6 +401,13 @@ function App() {
             <strong>Studio</strong>
             <small>WORKSPACE</small>
           </div>
+          <button
+            className="icon-button mobile-nav-close"
+            aria-label="Close navigation"
+            onClick={() => setMobileNav(false)}
+          >
+            <X size={20} />
+          </button>
         </div>
         <div className="nav-section">
           <div className="nav-label">Workspace</div>

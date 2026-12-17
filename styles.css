@@ -636,10 +636,9 @@ h1 {
 .column-head,
 .job-row {
   display: grid;
-  grid-template-columns: minmax(140px, 1.65fr) minmax(
-      105px,
-      0.95fr
-    ) 60px 69px 23px;
+  grid-template-columns:
+    minmax(140px, 1.65fr) minmax(105px, 0.95fr)
+    60px 69px 23px;
   gap: 9px;
   align-items: center;
   padding: 0 11px;
@@ -1090,10 +1089,9 @@ footer span {
   }
   .job-row,
   .column-head {
-    grid-template-columns: minmax(180px, 1.7fr) minmax(
-        115px,
-        1fr
-      ) 80px 90px 24px;
+    grid-template-columns:
+      minmax(180px, 1.7fr) minmax(115px, 1fr)
+      80px 90px 24px;
   }
 }
 @media (max-width: 1160px) {
@@ -1173,10 +1171,9 @@ footer span {
   }
   .column-head,
   .job-row {
-    grid-template-columns: minmax(140px, 1.65fr) minmax(
-        105px,
-        0.95fr
-      ) 60px 69px 23px;
+    grid-template-columns:
+      minmax(140px, 1.65fr) minmax(105px, 0.95fr)
+      60px 69px 23px;
     gap: 8px;
   }
   .status {
@@ -1411,5 +1408,19 @@ footer span {
   }
 }
 @media (max-width: 720px) {
-  .sidebar:not(.nav-open) { visibility: hidden; }
+  .sidebar:not(.nav-open) {
+    visibility: hidden;
+  }
+}
+.mobile-nav-close {
+  display: none;
+}
+@media (max-width: 720px) {
+  .mobile-nav-close {
+    display: grid;
+    margin-left: auto;
+  }
+  .sidebar {
+    overflow-y: auto;
+  }
 }
